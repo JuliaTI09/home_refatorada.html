@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="Pt-Br">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>VigiaTarefas</title>
+        <link rel="stylesheet" href="styles.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    </head>
+
+    <body>
+        
+         <section id="login-screen" class="auth-container">
+            <div class="auth-card animate-fade-in">
+                <div class="auth-logo">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h4 class="text-center mb-4 text-primary">VigiaTarefas</h4>
+                <form id="form-login">
+                    <div class="mb-3">
+                        <label for="loginUser" class="form-label">Usuário</label>
+                        <input type="text" class="form-control" id="loginUser" placeholder="Digite por gentileza o nome do usuário" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="loginPass" class="form-label">Senha</label>
+                        <input type="password" class="form-control" id="loginPass" placeholder="Digite sua senha, por favor" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg" onclick="fazerLogin(event)">Entrar</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="#" onclick="irParaCadastro()" class="text-decoration-none">Não tem conta? <strong>Cadastrar</strong></a>
+                    </div>
+                </form>
+            </div>
+       </section>
+
+    <section id="register-screen" class="auth-container d-none-custom">
+        <div class="auth-card">
+            <div class="auth-logo" >
+                <i class="bi bi-person-plus-fill"></i>
+            </div>
+            <h4 class="text-center mb-4 text-primary">Criar Conta</h4>
+            <form id="form-register">
+                <div class="mb-3">
+                    <label class="form-label">Nome Completo</label>
+                    <input type="text" class="form-control" id="regNome" placeholder="Informe seu nome completo" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">E-mail</label>
+                    <input type="email" class="form-control" id="regEmail" placeholder="Digite seu e-mail com @ e um dominio" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Usuário</label>
+                    <input type="text" class="form-control" id="regUser" placeholder="Digite o nome do seu usuário" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-control" id="regPass"  placeholder="Escreva sua senha, no mínimo 8 digitos" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Confirmar Senha</label>
+                    <input type="password" class="form-control" id="regPassConfirm" placeholder="Escreva novamente a senha" required>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg" onclick="fazerCadastro(event)">Cadastrar</button>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="#" onclick="irParaLogin()" class="text-decoration-none">Voltar para Login</a>
+                </div>
+            </form>
+        </div>
+    </section>
+    
+
+    <section id="home-screen" class="main-layout d-none-custom">
+        <nav class="sidebar">
+            <div class="sidebar-brand">
+                <i class="bi bi-check-circle-fill"></i>
+                Minhas Tarefas
+            </div>
+            <ul class="nav flex-column mb-auto">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="bi bi-list-task"></i>
+                        Minhas Tarefas
+                    </a>
+                </li>
+            </ul>
+            <a href="#" class="nav-link logout-btn" onclick="fazerLogout()">
+                <i class="bi bi-box-arrow-right"></i>
+                Sair
+            </a>
+        </nav>
+
+        <main class="content-area">
+            <h2 class="mb-4 text-primary">Lista de Atividades</h2>
+            
+            <div id="lista-tarefas">
+                <div class="task-card" data-bs-toggle="modal" data-bs-target="#modalEditarTarefa">
+                    <div class="task-title">Revisar documentação do projeto</div>
+                    <div class="task-desc">Verificar se todos os requisitos foram atendidos conforme a sprint.</div>
+                </div>
+            </div>
+
+            <button class="fab-btn" data-bs-toggle="modal" data-bs-target="#modalTarefa">
+                <i class="bi bi-plus-lg"></i>
+            </button>
+        </main>
+    </section>
+
+    <div class="modal fade" id="modalTarefa" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalLabel">Nova Tarefa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="tituloTarefa" class="form-label">Título da Tarefa</label>
+                        <input type="text" class="form-control" id="tituloTarefa">
+                    </div>
+                    <div class="mb-3">
+                        <label for="descTarefa" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="descTarefa" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" onclick="criarTarefa()">Criar Tarefa</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="modalEditarTarefa" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="modalLabel">Editar Tarefa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="indiceTarefa">
+                    <div class="mb-3">
+                        <label for="tituloTarefa" class="form-label">Título</label>
+                        <input type="text" class="form-control" id="tituloEdiatarTarefa">
+                    </div>
+                    <div class="mb-3">
+                        <label for="descTarefa" class="form-label">Descrição</label>
+                        <textarea class="form-control" id="descEdiatarTarefa" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-success" onclick="concluirTarefa()">Concluir</button>
+                    <button type="button" class="btn btn-danger" onclick="excluirTarefa()">Excluir</button>
+                    <button type="button" class="btn btn-primary" onclick="salvarEdicao()">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</html>
+ 

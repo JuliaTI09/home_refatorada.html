@@ -1,0 +1,162 @@
+:root {
+            --primary-blue: #78ccbd;
+            --secondary-blue: #42d1f5;
+            --light-blue: #e3f2fd;
+            --bg-color: #f5f7fa;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden; 
+        }
+
+        .d-none-custom {
+            display: none !important;
+        }
+
+        .auth-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        }
+
+        .auth-card {
+            background: rgb(234, 255, 248);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(44, 37, 37, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-logo {
+            color: var(--primary-blue);
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .main-layout {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: rgb(190, 234, 255);
+            border-right: 1px solid #dee2e6;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            transition: all 0.3s;
+        }
+
+        .sidebar-brand {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: rgb(35, 179, 78);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            padding-left: 10px;
+        }
+
+        .nav-link {
+            color: #495057;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-link.active {
+            background-color: var(--light-blue);
+            color: rgb(18, 92, 40);
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            background-color: hsla(183, 45%, 69%, 0.623);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            color: #ff0000;
+        }
+        
+        .logout-btn:hover {
+            background-color: #ff0000ce;
+            color: #ff0019;
+            padding: 10px;
+        }
+   
+        .content-area {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .task-card {
+            background: rgb(247, 254, 255);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 7px solid var(--secondary-blue);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s, background-color 0.2s;
+            
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            background-color: #cff1ffab; 
+            cursor: pointer; 
+        }
+
+        .task-title {
+            font-weight: bold;
+            color: #b8000f;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-desc {
+            color: #0a0a0a;
+            font-size: 0.9rem;
+        }
+
+        .fab-btn {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: rgb(255, 255, 255);
+            border: none;
+            box-shadow: 0 4px 10px rgba(13, 71, 161, 0.4);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .fab-btn:hover {
+            background-color: var(--secondary-blue);
+            transform: scale(1.1);
+        }
+
+        .concluida .task-title {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+       
